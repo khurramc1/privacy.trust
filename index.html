@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Trust — Apollo Lead Generation Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A2342;--navy2:#0F3060;--navy3:#162d4f;
+  --teal:#00C2A8;--teal-lt:#E6FAF8;--teal-mid:rgba(0,194,168,.15);
+  --gold:#F5A623;--gold-lt:#FEF9EE;
+  --red:#E53E3E;--red-lt:#FFF5F5;
+  --green:#1E7E4A;--green-lt:#EAF6EE;
+  --off:#F7F9FC;--border:rgba(10,35,66,.09);
+  --text:#1A202C;--muted:#718096;--white:#fff;
+  --card-shadow:0 2px 12px rgba(10,35,66,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--off);color:var(--text)}
+
+/* TOPBAR */
+.ptbar{background:var(--navy);padding:13px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--teal)}
+.ptbar-l{display:flex;align-items:center;gap:13px}
+.ptbar-brand{font-family:'Playfair Display',serif;font-size:17px;color:#fff}
+.ptbar-brand span{color:var(--teal)}
+.ptbar-badge{background:rgba(0,194,168,.15);border:1px solid rgba(0,194,168,.3);color:var(--teal);font-size:10px;padding:3px 9px;border-radius:10px;font-family:'DM Mono',monospace;letter-spacing:.5px}
+.ptbar-r{display:flex;gap:10px}
+.ptbar-btn{padding:7px 16px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'Outfit',sans-serif;background:var(--teal);color:var(--navy)}
+.ptbar-btn.ghost{background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.12)}
+
+/* DOCUMENT */
+.pdoc{max-width:900px;margin:36px auto 60px;background:#fff;box-shadow:0 4px 36px rgba(10,35,66,.1)}
+
+/* COVER */
+.pcover{min-height:100vh;background:var(--navy);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cg1{position:absolute;right:-80px;top:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,168,.13),transparent 70%)}
+.cg2{position:absolute;left:-60px;bottom:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.09),transparent 70%)}
+.cg3{position:absolute;right:60px;bottom:120px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,168,.06),transparent 70%)}
+.ctop{padding:44px 52px 0;display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:2}
+.c-logo{font-family:'Playfair Display',serif;font-size:20px;color:#fff}.c-logo span{color:var(--teal)}
+.c-tag{font-size:10px;color:rgba(255,255,255,.35);font-family:'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+.c-ref{text-align:right;font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,.4);line-height:1.9}
+.ccenter{flex:1;display:flex;flex-direction:column;justify-content:center;padding:60px 52px 40px;position:relative;z-index:2}
+.c-eye{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--teal);text-transform:uppercase;margin-bottom:18px}
+.c-h1{font-family:'Playfair Display',serif;font-size:52px;color:#fff;line-height:1.08;letter-spacing:-1.5px;margin-bottom:22px}
+.c-h1 em{color:var(--teal);font-style:normal}
+.c-div{width:56px;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:2px;margin-bottom:24px}
+.c-sub{font-size:15px;color:rgba(255,255,255,.55);line-height:1.7;max-width:500px;margin-bottom:48px}
+.c-meta{display:flex;gap:44px;flex-wrap:wrap}
+.c-mi .lbl{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:5px}
+.c-mi .val{font-size:14px;color:#fff;font-weight:500}
+.c-mi .val.t{color:var(--teal)}
+.cbot{padding:24px 52px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.08);position:relative;z-index:2}
+.cbot-l{font-size:12.5px;color:rgba(255,255,255,.45)}
+.cbot-l strong{color:rgba(255,255,255,.75);display:block;margin-bottom:2px}
+.cbot-r{font-size:10px;color:rgba(255,255,255,.25);font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase}
+
+/* SECTIONS */
+.ps{padding:44px 52px;border-bottom:1px solid var(--border)}
+.ps:last-child{border-bottom:none}
+.p-bar{display:flex;align-items:stretch;margin-bottom:24px}
+.p-num{width:38px;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:12px;font-weight:700;color:var(--navy);flex-shrink:0}
+.p-ttl{flex:1;background:var(--navy);padding:11px 18px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#fff}
+.pbody{font-size:13.5px;color:var(--text);line-height:1.8;margin-bottom:14px}
+.pmuted{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:10px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--border);border-radius:8px;overflow:hidden;margin:20px 0}
+.stat{padding:18px 14px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat.hi{background:var(--gold-lt);border-bottom:3px solid var(--gold)}
+.stat.tl{background:var(--teal-lt);border-bottom:3px solid var(--teal)}
+.stat-n{font-family:'Playfair Display',serif;font-size:30px;color:var(--navy);font-weight:700;line-height:1}
+.stat-n.t{color:var(--teal)}.stat-n.g{color:var(--gold)}
+.stat-l{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4}
+
+/* CARDS */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.threecol{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
+.card{background:var(--off);border:1.5px solid var(--border);border-radius:9px;padding:18px;box-shadow:var(--card-shadow)}
+.card.tc{border-color:rgba(0,194,168,.4);background:var(--teal-lt)}
+.card.gc{border-color:rgba(245,166,35,.4);background:var(--gold-lt)}
+.card.nc{background:var(--navy);border-color:var(--navy)}
+.card.grc{border-color:var(--green);background:var(--green-lt)}
+.card.rc{border-color:rgba(229,62,62,.4);background:var(--red-lt)}
+.card-t{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px}
+.card.nc .card-t{color:var(--teal)}
+.card.grc .card-t{color:var(--green)}
+.card.rc .card-t{color:var(--red)}
+.card-b{font-size:13px;color:var(--muted);line-height:1.7}
+.card.nc .card-b{color:rgba(255,255,255,.7)}
+.card.grc .card-b{color:#155e38}
+.card.rc .card-b{color:#742a2a}
+
+/* ABOX */
+.abox{background:var(--navy);border-radius:9px;padding:17px 20px;display:flex;gap:14px;margin:18px 0}
+.abox-i{font-size:20px;flex-shrink:0}
+.abox-b{font-size:13px;color:rgba(255,255,255,.7);line-height:1.7}
+.abox-b strong{color:var(--teal)}
+
+/* DELIVERABLE ITEMS */
+.di{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--border)}
+.di:last-child{border-bottom:none}
+.di-icon{font-size:22px;flex-shrink:0;width:36px;text-align:center;margin-top:2px}
+.di-t{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.di-d{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:7px}
+.di-c{font-size:12.5px;color:var(--text);display:flex;gap:7px;margin-bottom:4px;line-height:1.5}
+.di-c::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:30px}
+.tl::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--teal),var(--gold))}
+.tl-item{position:relative;margin-bottom:24px}
+.tl-dot{position:absolute;left:-26px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--teal);border:2.5px solid #fff;box-shadow:0 0 0 2.5px var(--teal)}
+.tl-dot.gold{background:var(--gold);box-shadow:0 0 0 2.5px var(--gold)}
+.tl-p{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.tl-d{font-size:11px;color:var(--teal);font-family:'DM Mono',monospace;margin-bottom:7px}
+.tl-d.gold{color:var(--gold)}
+.tl-t{font-size:12.5px;color:var(--muted);display:flex;gap:7px;margin-bottom:4px;line-height:1.5}
+.tl-t::before{content:'→';color:var(--teal);flex-shrink:0}
+
+/* SEQUENCE */
+.seq{margin:16px 0}
+.seq-step{display:flex;gap:0;margin-bottom:10px}
+.seq-n{width:44px;height:44px;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:14px;font-weight:700;color:var(--navy);flex-shrink:0;border-radius:8px 0 0 8px}
+.seq-n.d4{background:#0095a8}
+.seq-n.d8{background:#007a8a}
+.seq-n.d14{background:var(--gold)}
+.seq-body{flex:1;background:var(--off);border:1.5px solid var(--border);border-radius:0 8px 8px 0;padding:12px 16px}
+.seq-tag{font-size:10px;font-family:'DM Mono',monospace;color:var(--teal);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.seq-tag.gold{color:var(--gold)}
+.seq-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.seq-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+.seq-cta{display:inline-block;margin-top:7px;font-size:11px;font-family:'DM Mono',monospace;color:var(--navy);background:var(--teal-lt);border:1px solid rgba(0,194,168,.4);border-radius:5px;padding:3px 9px}
+.seq-cta.gold{background:var(--gold-lt);border-color:rgba(245,166,35,.4);color:var(--gold)}
+
+/* TABLE */
+.ptbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+.ptbl th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.ptbl td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.ptbl tr:last-child td{border-bottom:none}
+.ptbl .tr-tot td{background:var(--gold-lt);border-top:2px solid var(--gold);font-weight:700}
+.ptbl .pc{color:var(--teal);font-weight:700}
+.ptbl .tr-tot .pc{color:var(--gold);font-size:15px}
+.ptbl tbody tr:hover td{background:var(--off)}
+
+/* ICP TAGS */
+.icp-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.icp-tag{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid}
+.icp-tag.t{background:var(--teal-lt);border-color:rgba(0,194,168,.4);color:var(--navy)}
+.icp-tag.g{background:var(--gold-lt);border-color:rgba(245,166,35,.4);color:var(--navy)}
+.icp-tag.n{background:rgba(10,35,66,.06);border-color:rgba(10,35,66,.15);color:var(--navy)}
+
+/* MILESTONES */
+.miles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.mile{background:var(--off);border:1.5px solid var(--border);border-radius:8px;padding:15px;text-align:center}
+.mile:first-child{border-color:var(--teal);background:var(--teal-lt)}
+.mile-lbl{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.mile-d{font-size:12px;color:var(--text);margin-bottom:8px;line-height:1.4}
+.mile-p{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);font-weight:700}
+
+/* DUAL TRACK */
+.dual{display:grid;grid-template-columns:1fr 4px 1fr;border-radius:9px;overflow:hidden;border:1.5px solid var(--border);margin:18px 0}
+.tr-left{padding:22px 20px;background:var(--teal-lt)}
+.tr-right{padding:22px 20px;background:var(--gold-lt)}
+.tr-div{background:linear-gradient(180deg,var(--teal),var(--gold))}
+.tr-eye{font-size:10px;font-family:'DM Mono',monospace;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.tr-left .tr-eye{color:var(--teal)}
+.tr-right .tr-eye{color:var(--gold)}
+.tr-h{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);margin-bottom:12px}
+.tr-i{font-size:12.5px;color:var(--text);padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06);display:flex;gap:7px}
+.tr-i:last-child{border-bottom:none}
+.tr-ic{font-weight:700;flex-shrink:0}
+.tr-left .tr-ic{color:var(--teal)}
+.tr-right .tr-ic{color:var(--gold)}
+
+/* EMAIL MOCKUP */
+.email-mock{background:#fff;border:1.5px solid var(--border);border-radius:9px;overflow:hidden;margin:14px 0;box-shadow:var(--card-shadow)}
+.em-head{background:var(--off);border-bottom:1px solid var(--border);padding:12px 18px}
+.em-row{display:flex;gap:8px;font-size:12px;margin-bottom:4px}
+.em-row:last-child{margin-bottom:0}
+.em-lbl{color:var(--muted);width:40px;flex-shrink:0;font-family:'DM Mono',monospace;font-size:11px}
+.em-val{color:var(--text);font-weight:500}
+.em-sub{font-weight:700;color:var(--navy)}
+.em-body{padding:18px;font-size:13px;color:var(--text);line-height:1.8}
+.em-body p{margin-bottom:10px}
+.em-body p:last-child{margin-bottom:0}
+.em-day{display:inline-block;background:var(--navy);color:var(--teal);font-family:'DM Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;margin-bottom:10px}
+
+/* PRINT */
+@media print{
+  .ptbar{display:none}
+  .pdoc{margin:0;box-shadow:none;max-width:100%}
+  .pcover{min-height:100vh}
+  .ps{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="ptbar">
+  <div class="ptbar-l">
+    <div class="ptbar-brand">LEADAR<span>.DIGITAL</span></div>
+    <div class="ptbar-badge">CONFIDENTIAL PROPOSAL</div>
+  </div>
+  <div class="ptbar-r">
+    <button class="ptbar-btn ghost" onclick="window.print()">⊙ Print / Save PDF</button>
+  </div>
+</div>
+
+<div class="pdoc">
+
+<!-- ════ COVER ════ -->
+<div class="pcover">
+  <div class="cg1"></div><div class="cg2"></div><div class="cg3"></div>
+  <div class="ctop">
+    <div>
+      <div class="c-logo">LEADAR<span>.DIGITAL</span></div>
+      <div class="c-tag">Outbound Growth Strategy</div>
+    </div>
+    <div class="c-ref">
+      Prepared for: <strong style="color:rgba(255,255,255,.75)">Privacy Trust</strong><br>
+      Ref: PT-APOLLO-2026<br>
+      Date: February 2026<br>
+      Classification: Confidential
+    </div>
+  </div>
+  <div class="ccenter">
+    <div class="c-eye">Apollo-Led Outbound · Singapore Market</div>
+    <div class="c-h1">Pipeline Built on<br><em>Compliance</em><br>Urgency.</div>
+    <div class="c-div"></div>
+    <div class="c-sub">A low-budget, high-precision outbound strategy using Apollo.io to generate qualified B2B leads for Privacy Trust's PDPA compliance and cybersecurity services — anchored by the Avalon Asset Management case study and Singapore's evolving regulatory calendar.</div>
+    <div class="c-meta">
+      <div class="c-mi"><div class="lbl">Target Market</div><div class="val">Singapore SMEs &amp; Mid-Market</div></div>
+      <div class="c-mi"><div class="lbl">Primary Tool</div><div class="val t">Apollo.io</div></div>
+      <div class="c-mi"><div class="lbl">Monthly Budget</div><div class="val">~SGD 66/month</div></div>
+      <div class="c-mi"><div class="lbl">Strategy Horizon</div><div class="val">90-Day Ramp</div></div>
+    </div>
+  </div>
+  <div class="cbot">
+    <div class="cbot-l"><strong>Privacy Trust Pte Ltd</strong>1 Tampines North Dr 1, #06-08, Singapore 528559</div>
+    <div class="cbot-r">Leadar.Digital · PT-APOLLO-2026</div>
+  </div>
+</div>
+
+<!-- ════ 01 EXECUTIVE SUMMARY ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">01</div><div class="p-ttl">Executive Summary</div></div>
+  <div class="pbody">Privacy Trust operates in one of Singapore's most regulation-driven markets. Every new PDPC advisory, data breach headline, or compliance deadline is a lead generation event waiting to be activated. This blueprint turns that regulatory urgency into a predictable outbound pipeline — using Apollo.io as the primary engine, costing under SGD 120/month to run, and supported by Avalon Asset Management as a high-credibility case study for the financial services vertical.</div>
+  <div class="stats">
+    <div class="stat tl"><div class="stat-n t">5</div><div class="stat-l">Priority verticals targeted in Phase 1</div></div>
+    <div class="stat"><div class="stat-n">~SGD 66</div><div class="stat-l">Apollo.io only — all other tools are Leadar</div></div>
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Email touchpoints per sequence</div></div>
+    <div class="stat hi"><div class="stat-n g">Dec '26</div><div class="stat-l">NRIC auth deadline — urgent outreach window</div></div>
+  </div>
+  <div class="abox">
+    <div class="abox-i">🎯</div>
+    <div class="abox-b"><strong>The core opportunity:</strong> Singapore's PDPA landscape has two hard deadlines in 2026 alone — creating natural urgency without a hard sell. Companies in regulated sectors are actively looking for compliance partners right now. Apollo lets Privacy Trust reach them systematically, at minimal cost, with sequences built around their specific regulatory exposure.</div>
+  </div>
+</div>
+
+<!-- ════ 02 MARKET CONTEXT ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">02</div><div class="p-ttl">Market Context &amp; Regulatory Triggers</div></div>
+  <div class="pbody">The Singapore data privacy market is not demand-creation — it's demand-capture. The demand already exists, driven by PDPC enforcement, mandatory DPO requirements, and upcoming regulatory deadlines. The job of outbound is to reach the right companies at the right moment before a competitor does.</div>
+  <div class="twocol">
+    <div class="card nc">
+      <div class="card-t">Active Regulatory Pressure</div>
+      <div class="card-b">
+        Under Singapore's PDPA, appointing a DPO is mandatory for all organisations. Non-compliance carries fines and public enforcement actions — creating genuine urgency at the C-suite level.<br><br>
+        Most SMEs still lack a qualified DPO. DPO-as-a-Service is the fastest-growing entry point.
+      </div>
+    </div>
+    <div class="card gc">
+      <div class="card-t">2026 Compliance Calendar — Urgency Events</div>
+      <div class="card-b">
+        <strong style="color:var(--navy)">31 Dec 2026</strong> — NRIC numbers banned as authentication method. All organisations must have alternative systems live by this date.<br><br>
+        <strong style="color:var(--navy)">Ongoing</strong> — PDPC enforcement actions published regularly, driving reactive compliance demand across all sectors.
+      </div>
+    </div>
+  </div>
+  <div class="threecol" style="margin-top:14px">
+    <div class="card tc">
+      <div class="card-t">Why Outbound Now</div>
+      <div class="card-b">Most SMEs won't search for a DPO until a breach or audit notice forces them. Outbound reaches them before that moment — at a fraction of the cost of inbound.</div>
+    </div>
+    <div class="card">
+      <div class="card-t">Why Apollo Specifically</div>
+      <div class="card-b">Apollo provides contact data, email sequencing, and CRM integration in one tool at ~SGD 80/month — making it the most cost-effective outbound stack for a lean operation.</div>
+    </div>
+    <div class="card">
+      <div class="card-t">The Avalon Advantage</div>
+      <div class="card-b">A DPTM-certified asset manager as a case study opens doors in financial services. Peer proof in compliance-heavy sectors eliminates the first objection before it's raised.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ 03 ICP & TARGETING ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">03</div><div class="p-ttl">Ideal Customer Profile &amp; Target Verticals</div></div>
+  <div class="pbody">Privacy Trust's ideal clients share two traits: they handle significant personal data, and they lack the internal expertise to manage compliance alone. The following five verticals are prioritised for Phase 1 based on regulatory exposure, deal value, and likelihood of needing DPO-as-a-Service or PDPA compliance engagements.</div>
+
+  <table class="ptbl">
+    <thead>
+      <tr><th>Vertical</th><th>Why They're Exposed</th><th>Entry Service</th><th>Company Size</th><th>Priority</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Financial Services</strong><br><span style="font-size:11px;color:var(--muted)">Asset managers, family offices, fintechs, lending platforms</span></td>
+        <td>MAS regulations + PDPA create dual compliance obligations. Customer financial data is highest-sensitivity category.</td>
+        <td>DPO-as-a-Service, PDPA Compliance, DPTM Certification</td>
+        <td>20–200 staff</td>
+        <td class="pc">★★★ Highest</td>
+      </tr>
+      <tr>
+        <td><strong>Healthcare &amp; Wellness</strong><br><span style="font-size:11px;color:var(--muted)">Private clinics, dental chains, specialist practices, health tech</span></td>
+        <td>Health data is a sensitive data category under PDPA with stricter obligations. Breach liability is significant.</td>
+        <td>PDPA Compliance, DPIA, Data Protection Training</td>
+        <td>10–150 staff</td>
+        <td class="pc">★★★ Highest</td>
+      </tr>
+      <tr>
+        <td><strong>HR Tech, Payroll &amp; Recruitment</strong><br><span style="font-size:11px;color:var(--muted)">Payroll SaaS, recruitment agencies, HRIS platforms</span></td>
+        <td>Process NRIC, salary, employment data for thousands of employees across multiple clients. NRIC deadline hits hard.</td>
+        <td>PDPA Compliance, NRIC Auth Compliance, DPO-as-a-Service</td>
+        <td>10–100 staff</td>
+        <td style="color:var(--gold);font-weight:700">★★ High</td>
+      </tr>
+      <tr>
+        <td><strong>Legal &amp; Accounting SMEs</strong><br><span style="font-size:11px;color:var(--muted)">Law firms, accounting firms, corporate secretarial</span></td>
+        <td>Hold highly confidential client data. Often have no DPO despite legal obligation. Trust-driven buying decision.</td>
+        <td>DPO-as-a-Service, Data Protection Training</td>
+        <td>5–80 staff</td>
+        <td style="color:var(--gold);font-weight:700">★★ High</td>
+      </tr>
+      <tr>
+        <td><strong>EdTech &amp; Private Education</strong><br><span style="font-size:11px;color:var(--muted)">Private schools, tutoring platforms, learning management SaaS</span></td>
+        <td>Handle minors' data — a strict-liability category. Growing sector with frequent data collection but low compliance maturity.</td>
+        <td>PDPA Compliance, Data Protection Training, DPIA</td>
+        <td>10–200 staff</td>
+        <td style="color:var(--muted);font-weight:600">★ Medium</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pbody" style="margin-top:18px"><strong>Decision-Maker Titles to Target in Apollo</strong></div>
+  <div class="icp-row">
+    <span class="icp-tag t">CEO / Managing Director</span>
+    <span class="icp-tag t">Head of Compliance</span>
+    <span class="icp-tag t">Chief Risk Officer</span>
+    <span class="icp-tag t">IT Director / IT Manager</span>
+    <span class="icp-tag g">HR Director</span>
+    <span class="icp-tag g">Legal Counsel</span>
+    <span class="icp-tag g">COO</span>
+    <span class="icp-tag n">Data Protection Officer (to replace or augment)</span>
+    <span class="icp-tag n">Head of Operations</span>
+  </div>
+
+  <div class="abox" style="margin-top:18px">
+    <div class="abox-i">⚙️</div>
+    <div class="abox-b"><strong>Apollo Filter Settings:</strong> Location: Singapore · Company Size: 20–500 employees · Industry: per vertical above · Seniority: C-Suite, Director, VP, Manager · Exclude: Government / Statutory boards (different procurement rules), companies with active DPO roles already listed on LinkedIn</div>
+  </div>
+</div>
+
+<!-- ════ 04 APOLLO SEQUENCE STRATEGY ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">04</div><div class="p-ttl">Apollo Sequence Strategy — 4-Touch Architecture</div></div>
+  <div class="pbody">Each sequence is customised per vertical to reference their specific regulatory exposure. The structure is identical across all five verticals — only the opening context and case study reference changes. All sequences are built in Apollo's native sequencer with Leadar CRM integration for pipeline handoff.</div>
+
+  <div class="dual">
+    <div class="tr-left">
+      <div class="tr-eye">Sequence Logic</div>
+      <div class="tr-h">What Each Email Does</div>
+      <div class="tr-i"><span class="tr-ic">1</span>Day 1 — Context email. Opens with their specific regulatory exposure. No pitch. Establishes credibility.</div>
+      <div class="tr-i"><span class="tr-ic">2</span>Day 4 — Value drop. A relevant resource (blog, guide, checklist) specific to their sector. Still no hard ask.</div>
+      <div class="tr-i"><span class="tr-ic">3</span>Day 8 — Case study. Brief outcome from a peer in their industry. Soft CTA: free 30-min health check.</div>
+      <div class="tr-i"><span class="tr-ic">4</span>Day 14 — Breakup email. Lowest pressure, highest curiosity. Often the highest reply-rate touchpoint.</div>
+    </div>
+    <div class="tr-div"></div>
+    <div class="tr-right">
+      <div class="tr-eye">Apollo Setup</div>
+      <div class="tr-h">Technical Configuration</div>
+      <div class="tr-i"><span class="tr-ic">✓</span>5 sequences, one per vertical — not one generic blast</div>
+      <div class="tr-i"><span class="tr-ic">✓</span>Personalisation tokens: {first_name}, {company}, {industry_pain}</div>
+      <div class="tr-i"><span class="tr-ic">✓</span>Sending limits: max 50 emails/day to protect domain health</div>
+      <div class="tr-i"><span class="tr-ic">✓</span>A/B test subject lines from Week 2 onward</div>
+      <div class="tr-i"><span class="tr-ic">✓</span>Reply detection auto-pauses sequence and notifies in Leadar CRM</div>
+      <div class="tr-i"><span class="tr-ic">✓</span>Bounces and unsubscribes suppressed automatically</div>
+      <div class="tr-i"><span class="tr-ic">✓</span>Monthly list refresh per vertical from Apollo database</div>
+    </div>
+  </div>
+
+  <!-- Sequence example - Financial Services -->
+  <div class="pbody" style="margin-top:20px"><strong>Sequence Example — Financial Services (using Avalon case study)</strong></div>
+  <div class="seq">
+
+    <div class="seq-step">
+      <div class="seq-n">D1</div>
+      <div class="seq-body">
+        <div class="seq-tag">Touch 1 — Context &amp; Credibility</div>
+        <div class="seq-title">Subject: PDPA compliance for asset managers in Singapore</div>
+        <div class="seq-desc">Hi {first_name}, I noticed {company} operates in the asset management space in Singapore — a sector where MAS guidelines and PDPA create overlapping compliance obligations that are often underaddressed. I work with a number of Singapore-based financial firms on exactly this. Wanted to reach out in case it's timely. Happy to share what's most relevant to firms your size.</div>
+        <span class="seq-cta">No CTA — reply welcome</span>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-n d4">D4</div>
+      <div class="seq-body">
+        <div class="seq-tag">Touch 2 — Value Drop</div>
+        <div class="seq-title">Subject: What Singapore asset managers need to know about PDPA in 2026</div>
+        <div class="seq-desc">Hi {first_name}, thought this might be useful — we recently published a quick guide on the PDPA obligations most relevant to financial services firms, including the December 2026 NRIC authentication changes that will affect how your clients verify identity. No ask — just sharing in case it's helpful for your team. [Link to Privacy Trust blog/guide]</div>
+        <span class="seq-cta">CTA: Read the guide</span>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-n d8">D8</div>
+      <div class="seq-body">
+        <div class="seq-tag">Touch 3 — Case Study</div>
+        <div class="seq-title">Subject: How Avalon Asset Management achieved DPTM certification</div>
+        <div class="seq-desc">Hi {first_name}, we recently helped Avalon Asset Management complete their Data Protection Trustmark certification — a process that strengthened their client trust and addressed their full PDPA compliance posture. Given {company} operates in a similar space, I thought it worth sharing. If a free 30-minute PDPA health check would be useful, I'm happy to arrange one — no commitment, just a useful conversation.</div>
+        <span class="seq-cta">CTA: Book 30-min health check</span>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-n d14">D14</div>
+      <div class="seq-body">
+        <div class="seq-tag gold">Touch 4 — Breakup</div>
+        <div class="seq-title">Subject: Closing the loop — {first_name}</div>
+        <div class="seq-desc">Hi {first_name}, I'll stop following up after this — I know these things land at the wrong moment sometimes. If data protection compliance ever becomes a priority for {company}, we'd be glad to help. You can always reach us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ff9a918e8a968d86bf8f8d96899e9c868b8d8a8c8bd18c98">[email&#160;protected]</a>. Wishing {company} well regardless.</div>
+        <span class="seq-cta gold">No CTA — human close</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════ 05 LEAD MAGNETS & CONTENT ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">05</div><div class="p-ttl">Lead Magnets &amp; Supporting Content Assets</div></div>
+  <div class="pbody">Apollo sequences perform significantly better when the value-drop email links to a genuine, useful resource. These assets also serve as inbound lead magnets on the Privacy Trust website. Each asset can be produced once and used across multiple sequences and verticals.</div>
+
+  <div class="di">
+    <div class="di-icon">📋</div>
+    <div>
+      <div class="di-t">PDPA Compliance Checklist (Gated Download)</div>
+      <div class="di-d">A one-page self-assessment checklist covering the 12 key PDPA obligations. Gated behind a simple name + email form on the website. Used as the value-drop resource in sequences for all verticals. Estimated build time: 2–3 hours.</div>
+      <div class="di-c">Hosted on Privacy Trust website behind a simple lead capture form</div>
+      <div class="di-c">Drives inbound leads in parallel with Apollo outbound</div>
+      <div class="di-c">Leads captured feed directly into Leadar CRM for follow-up</div>
+    </div>
+  </div>
+
+  <div class="di">
+    <div class="di-icon">📅</div>
+    <div>
+      <div class="di-t">NRIC Deadline Guide — "What to do before 31 December 2026"</div>
+      <div class="di-d">A short, practical guide covering what the NRIC authentication ban means, which organisations are affected, and what alternatives look like. Used in sequences targeting HR tech, payroll, and financial services. Privacy Trust has already published adjacent content — this can be adapted.</div>
+      <div class="di-c">Extremely timely — built around a hard regulatory deadline</div>
+      <div class="di-c">Ideal for LinkedIn organic posting too (free traffic)</div>
+      <div class="di-c">Can be offered as a free download or shared as a direct link</div>
+    </div>
+  </div>
+
+  <div class="di">
+    <div class="di-icon">🏛️</div>
+    <div>
+      <div class="di-t">Avalon Asset Management Case Study (PDF)</div>
+      <div class="di-d">A one-page case study covering the challenge, the Privacy Trust engagement, and the DPTM certification outcome. Used specifically in financial services sequences (Touch 3). Should be professionally designed and available as a PDF download or landing page.</div>
+      <div class="di-c">The highest-value credibility asset currently available</div>
+      <div class="di-c">Opens doors in the financial services vertical specifically</div>
+      <div class="di-c">Reusable across LinkedIn organic, partner outreach, and proposals</div>
+    </div>
+  </div>
+
+  <div class="di">
+    <div class="di-icon">📞</div>
+    <div>
+      <div class="di-t">Free 30-Minute PDPA Health Check (The Anchor CTA)</div>
+      <div class="di-d">The primary call-to-action across all sequences. Positioned as a diagnostic, not a sales call. Low barrier to entry — companies experiencing compliance anxiety self-select in. Estimated conversion from Touch 3 to booked call: 2–5% of contacts who reach that step.</div>
+      <div class="di-c">Booked via Leadar Scheduler embedded on the Privacy Trust website</div>
+      <div class="di-c">Health check template prepared in advance — consistent quality</div>
+      <div class="di-c">Natural conversion point to DPO-as-a-Service or PDPA compliance engagement</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ 06 PARTNER & REFERRAL CHANNEL ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">06</div><div class="p-ttl">Partner &amp; Referral Channel — Amplification at Zero Cost</div></div>
+  <div class="pbody">Singapore's SME ecosystem is heavily trust-based. A referral from an accountant, lawyer, or IT reseller carries more weight than any cold email. This channel runs in parallel with Apollo outbound at no additional cost — it simply requires structured outreach to the right intermediaries.</div>
+
+  <div class="threecol">
+    <div class="card nc">
+      <div class="card-t">Accounting &amp; Corporate Secretarial Firms</div>
+      <div class="card-b">They handle client data constantly and have clients who ask compliance questions. A simple referral arrangement (co-marketing or fee-share) makes Privacy Trust their natural first call for PDPA questions. Target: mid-sized firms, 5–50 staff.</div>
+    </div>
+    <div class="card nc">
+      <div class="card-t">IT Resellers &amp; MSPs</div>
+      <div class="card-b">Already have the infrastructure relationship with SMEs. Lack privacy expertise. Privacy Trust as a white-label or referral partner for PDPA compliance rounds out their offering without cannibalising their core business.</div>
+    </div>
+    <div class="card nc">
+      <div class="card-t">Law Firms (Corporate / Tech Practice)</div>
+      <div class="card-b">Often receive client queries about PDPA that fall outside pure legal advice. A trusted compliance partner they can refer out creates goodwill. Target: boutique firms and mid-sized practices with Singapore corporate clients.</div>
+    </div>
+  </div>
+
+  <div class="abox">
+    <div class="abox-i">💡</div>
+    <div class="abox-b"><strong>Partner outreach approach:</strong> A short, direct LinkedIn message or email — not a formal pitch. Frame it as a mutual capability swap: "We refer clients who need [your service]; you refer clients who need PDPA compliance help." No complex contracts needed at this stage — a simple gentleman's agreement is often enough to start the referral flow.</div>
+  </div>
+</div>
+
+<!-- ════ 07 TECH STACK & BUDGET ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">07</div><div class="p-ttl">Technology Stack &amp; Monthly Budget</div></div>
+  <div class="pbody">The outbound engine runs on Apollo for outreach, plus Leadar CRM and Leadar Scheduler — both part of the Leadar platform at no additional cost. The only external monthly cost is Apollo.io at ~SGD 66/month.</div>
+
+  <table class="ptbl">
+    <thead>
+      <tr><th>Tool</th><th>Purpose</th><th>Plan</th><th>Monthly Cost</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Apollo.io</strong></td>
+        <td>Contact database, email sequencing, list building, A/B testing</td>
+        <td>Basic ($49/mo USD)</td>
+        <td class="pc">~SGD 66</td>
+      </tr>
+      <tr>
+        <td><strong>Leadar CRM</strong></td>
+        <td>Lead tracking, deal pipeline, contact management, reporting</td>
+        <td>Included in Leadar platform</td>
+        <td class="pc">SGD 0</td>
+      </tr>
+      <tr>
+        <td><strong>Leadar Scheduler</strong></td>
+        <td>Health check booking page, automated confirmations</td>
+        <td>Included in Leadar platform</td>
+        <td class="pc">SGD 0</td>
+      </tr>
+      <tr>
+        <td><strong>Email Warmup</strong></td>
+        <td>Domain reputation protection — warm up sending domain for first 2 weeks</td>
+        <td>Apollo native or Lemwarm Basic</td>
+        <td class="pc">SGD 0–27</td>
+      </tr>
+      <tr>
+        <td><strong>Leadar Domains</strong></td>
+        <td>Dedicated sending domain (e.g. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d3bca6a7a1b6b2b0bb93a3a1baa5b2b0aaa7a1a6a0a7fda0b4">[email&#160;protected]</a>)</td>
+        <td>Leadar Domains registration</td>
+        <td class="pc">~SGD 15/yr</td>
+      </tr>
+      <tr class="tr-tot">
+        <td colspan="3"><strong>Total Monthly Investment</strong></td>
+        <td class="pc">~SGD 66</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="twocol" style="margin-top:16px">
+    <div class="card rc">
+      <div class="card-t">⚠ Domain Health — Critical Setup Step</div>
+      <div class="card-b">Never send cold email from your primary domain (privacytrust.sg). Set up a separate sending domain (e.g. outreach.privacytrust.sg or privacytrust.co) and warm it for 14 days before launching sequences. Apollo has a built-in warmup tool. Skipping this risks the primary domain's deliverability.</div>
+    </div>
+    <div class="card grc">
+      <div class="card-t">✓ Apollo + Leadar CRM Integration</div>
+      <div class="card-b">Connect Apollo to Leadar CRM. Every reply, click, and positive response from Apollo automatically creates or updates a contact in the pipeline. The full sales workflow — from first touch to closed deal — is visible in one place without manual data entry.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ 08 TIMELINE ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">08</div><div class="p-ttl">90-Day Launch Timeline &amp; Milestones</div></div>
+  <div class="pbody">The first 90 days are focused on infrastructure setup, sequence testing, and iterative improvement based on real reply data. Leads should begin entering the pipeline by Week 3. The first health check bookings are expected by the end of Week 4.</div>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-p">Week 1–2 — Infrastructure &amp; Foundation</div>
+      <div class="tl-d">Days 1–14</div>
+      <div class="tl-t">Apollo account setup and sending domain configuration</div>
+      <div class="tl-t">14-day email warmup begins immediately — do not skip this step</div>
+      <div class="tl-t">Leadar CRM configured: pipeline stages, contact properties, deal tracking</div>
+      <div class="tl-t">Apollo + Leadar CRM integration connected and tested</div>
+      <div class="tl-t">ICP lists built in Apollo: 200–300 contacts per vertical, verified emails only</div>
+      <div class="tl-t">Avalon case study written, designed, and published as PDF + landing page</div>
+      <div class="tl-t">PDPA Compliance Checklist created and gated on Privacy Trust website</div>
+      <div class="tl-t">Leadar Scheduler booking page live with confirmation email configured</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-p">Week 3–4 — Sequences Launch (Financial Services + Healthcare First)</div>
+      <div class="tl-d">Days 15–30</div>
+      <div class="tl-t">Financial services sequence launched — 30–40 contacts/day maximum</div>
+      <div class="tl-t">Healthcare sequence launched in parallel, Day 18 (stagger to monitor deliverability)</div>
+      <div class="tl-t">All replies handled personally within 4 business hours</div>
+      <div class="tl-t">First health check bookings expected: end of Week 4</div>
+      <div class="tl-t">Subject line A/B testing begins: two variants per sequence</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-p">Month 2 — Full Vertical Rollout + First Data</div>
+      <div class="tl-d">Days 31–60</div>
+      <div class="tl-t">HR tech, payroll, and legal/accounting sequences launched</div>
+      <div class="tl-t">EdTech sequence launched if capacity allows</div>
+      <div class="tl-t">Apollo analytics reviewed weekly: open rate, reply rate, bounce rate per sequence</div>
+      <div class="tl-t">Winning subject lines and copy variants identified and rolled across sequences</div>
+      <div class="tl-t">Partner outreach begins: 10 accounting / IT reseller firms contacted via LinkedIn</div>
+      <div class="tl-t">First monthly pipeline report: contacts reached, replies, booked calls, deals created</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot gold"></div>
+      <div class="tl-p">Month 3 — Optimise &amp; Scale</div>
+      <div class="tl-d">Days 61–90</div>
+      <div class="tl-t">Sequences refreshed based on 60 days of performance data</div>
+      <div class="tl-t">Best-performing vertical gets 50% more contacts added</div>
+      <div class="tl-t">NRIC deadline outreach campaign launched (Dec 2026 urgency)</div>
+      <div class="tl-t">LinkedIn organic content strategy launched to warm up cold contacts before Apollo touch</div>
+      <div class="tl-t">90-day review: pipeline value, health check conversion rate, first closed deals documented</div>
+    </div>
+  </div>
+
+  <div class="miles">
+    <div class="mile">
+      <div class="mile-lbl">Week 2</div>
+      <div class="mile-d">Infrastructure live, warmup complete, lists ready</div>
+      <div class="mile-p">Day 14</div>
+    </div>
+    <div class="mile">
+      <div class="mile-lbl">Week 4</div>
+      <div class="mile-d">First health check bookings in calendar</div>
+      <div class="mile-p">Day 28</div>
+    </div>
+    <div class="mile">
+      <div class="mile-lbl">Month 2</div>
+      <div class="mile-d">All 5 verticals active, partner outreach underway</div>
+      <div class="mile-p">Day 45</div>
+    </div>
+    <div class="mile">
+      <div class="mile-lbl">Month 3</div>
+      <div class="mile-d">First closed deals documented, sequences optimised</div>
+      <div class="mile-p">Day 90</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ 09 KPIs & BENCHMARKS ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">09</div><div class="p-ttl">KPIs &amp; Performance Benchmarks</div></div>
+  <div class="pbody">Cold email performance varies by list quality, subject line, and offer. The benchmarks below are conservative — well-personalised sequences in compliance sectors with a strong case study typically outperform these. Review weekly in Apollo and monthly in Leadar CRM.</div>
+
+  <table class="ptbl">
+    <thead>
+      <tr><th>Metric</th><th>Target (Month 1)</th><th>Target (Month 3)</th><th>What to Do if Below Target</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Email Open Rate</strong></td>
+        <td>35–45%</td>
+        <td>40–55%</td>
+        <td>A/B test subject lines — shorter, curiosity-driven lines outperform descriptive ones in B2B</td>
+      </tr>
+      <tr>
+        <td><strong>Reply Rate</strong></td>
+        <td>3–6%</td>
+        <td>5–9%</td>
+        <td>Personalise opening line further — mention a specific company detail, recent news, or trigger event</td>
+      </tr>
+      <tr>
+        <td><strong>Positive Reply Rate</strong></td>
+        <td>1–2%</td>
+        <td>2–4%</td>
+        <td>Review Touch 2 resource — ensure the lead magnet is genuinely useful, not promotional</td>
+      </tr>
+      <tr>
+        <td><strong>Health Check Bookings / Month</strong></td>
+        <td>3–6</td>
+        <td>8–15</td>
+        <td>Add LinkedIn connection request before email sequence (warms the touch)</td>
+      </tr>
+      <tr>
+        <td><strong>Health Check → Proposal Rate</strong></td>
+        <td>40–60%</td>
+        <td>50–70%</td>
+        <td>Standardise the health check script — it should always surface a compliance gap that Privacy Trust can address</td>
+      </tr>
+      <tr>
+        <td><strong>Bounce Rate</strong></td>
+        <td>&lt;3%</td>
+        <td>&lt;2%</td>
+        <td>Use Apollo's email verification filter before launching any sequence. Never send to unverified contacts.</td>
+      </tr>
+      <tr class="tr-tot">
+        <td colspan="1"><strong>Target Pipeline Value / Month 3</strong></td>
+        <td colspan="3" class="pc">SGD 15,000–45,000 in active deals across all verticals</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════ 10 LINKEDIN WARM-UP LAYER ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">10</div><div class="p-ttl">LinkedIn Organic — The Free Warm-Up Layer</div></div>
+  <div class="pbody">LinkedIn ads are expensive — but LinkedIn organic posting from the Privacy Trust founder or key spokesperson costs nothing and meaningfully improves the response rate of Apollo sequences. A prospect who has seen your content before receiving your email is 2–3× more likely to reply positively.</div>
+
+  <div class="twocol">
+    <div class="card">
+      <div class="card-t">What to Post (Weekly Cadence)</div>
+      <div class="card-b">
+        <strong style="color:var(--navy);display:block;margin-bottom:6px">2 posts per week minimum:</strong>
+        One regulatory update post — tied to PDPC actions, MAS guidelines, or the Dec 2026 deadline. One insight post — a quick tip, myth-busting fact, or "what most SMEs get wrong" angle. Both written in first person from the founder. No corporate speak.
+      </div>
+    </div>
+    <div class="card tc">
+      <div class="card-t">How It Amplifies Apollo</div>
+      <div class="card-b">
+        Before launching a new Apollo sequence for a vertical, spend 1 week posting content relevant to that vertical's pain points. Prospects who see your post and then receive your email recognise you — the reply rate increases significantly. This is free and requires only 2–3 hours per week.
+      </div>
+    </div>
+  </div>
+
+  <div class="abox">
+    <div class="abox-i">📌</div>
+    <div class="abox-b"><strong>High-priority LinkedIn content angles for Privacy Trust:</strong> "What the Dec 2026 NRIC ban means for HR teams" · "The most common PDPA mistake Singapore clinics make" · "Why DPO-as-a-Service costs less than one data breach fine" · "What Avalon Asset Management learned from DPTM certification" · "3 signs your organisation is not PDPA-ready" — each post ends with a soft CTA to book a free health check.</div>
+  </div>
+</div>
+
+<!-- ════ 11 NEXT STEPS ════ -->
+<div class="ps">
+  <div class="p-bar"><div class="p-num">11</div><div class="p-ttl">Immediate Next Steps — Week 1 Action List</div></div>
+  <div class="pbody">The following actions can all be completed within the first 5 business days and unlock the full pipeline. No external dependencies — all within Privacy Trust's control.</div>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-p">Day 1 — Sign up for Apollo.io Basic and connect sending domain</div>
+      <div class="tl-d">30 minutes</div>
+      <div class="tl-t">Use a subdomain for sending: outreach.privacytrust.sg or similar</div>
+      <div class="tl-t">Configure SPF, DKIM, and DMARC DNS records — Apollo provides a checklist</div>
+      <div class="tl-t">Start warmup immediately — do not wait until sequences are ready</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-p">Day 1–2 — Set up Leadar CRM</div>
+      <div class="tl-d">2 hours</div>
+      <div class="tl-t">Create deal pipeline stages: Lead → Health Check Booked → Proposal Sent → Closed Won / Lost</div>
+      <div class="tl-t">Connect Apollo integration — all sequence replies sync automatically</div>
+      <div class="tl-t">Set up Leadar Scheduler and embed booking page on privacytrust.sg/health-check</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-p">Day 2–3 — Build ICP lists in Apollo (Financial Services first)</div>
+      <div class="tl-d">3 hours</div>
+      <div class="tl-t">Filters: Singapore · 20–200 employees · Asset management / Fintech / Family office</div>
+      <div class="tl-t">Titles: CEO, MD, Head of Compliance, CRO, IT Director</div>
+      <div class="tl-t">Verify emails before saving — Apollo's verify function, only export "valid" contacts</div>
+      <div class="tl-t">Target: 200–300 contacts for the first launch list</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-p">Day 3–4 — Write and configure Financial Services 4-touch sequence</div>
+      <div class="tl-d">3 hours</div>
+      <div class="tl-t">Use the sequence copy template in Section 04 as the starting point</div>
+      <div class="tl-t">Create two subject line variants for Touch 1 (A/B test from day one)</div>
+      <div class="tl-t">Set delays: Day 1, Day 4, Day 8, Day 14</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot gold"></div>
+      <div class="tl-p">Day 5 — Create Avalon case study asset and publish PDPA checklist</div>
+      <div class="tl-d">4 hours</div>
+      <div class="tl-t">Avalon case study: 1 page, cover the challenge → solution → DPTM outcome</div>
+      <div class="tl-t">PDPA checklist: 12 key obligations, clean design, PDF and gated web page</div>
+      <div class="tl-t">Both assets live before first sequence launches</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ FINAL SECTION ════ -->
+<div class="ps" style="background:var(--navy);border-bottom:none">
+  <div style="text-align:center;padding:30px 0 10px">
+    <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--teal);text-transform:uppercase;margin-bottom:16px">Ready to Build the Pipeline</div>
+    <div style="font-family:'Playfair Display',serif;font-size:38px;color:#fff;line-height:1.1;margin-bottom:16px">Compliance urgency<br>is already out there.<br><em style="color:var(--teal)">Let's capture it.</em></div>
+    <div style="width:50px;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:2px;margin:0 auto 24px"></div>
+    <div style="font-size:14px;color:rgba(255,255,255,.5);max-width:480px;margin:0 auto 36px;line-height:1.7">The framework is ready. The ICP is defined. The sequences are written. Week 1 setup takes less than 5 days. The first health check bookings arrive by Day 28.</div>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <div style="text-align:left">
+        <div style="font-size:10px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:4px">Contact</div>
+        <div style="font-size:14px;color:#fff"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5a3f342b2f3328231a2a28332c3b39232e282f292e74293d">[email&#160;protected]</a></div>
+      </div>
+      <div style="text-align:left">
+        <div style="font-size:10px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:4px">Phone</div>
+        <div style="font-size:14px;color:#fff">+(65) 6978 9761</div>
+      </div>
+      <div style="text-align:left">
+        <div style="font-size:10px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:4px">Reference</div>
+        <div style="font-size:14px;color:var(--teal)">PT-APOLLO-2026</div>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;align-it
